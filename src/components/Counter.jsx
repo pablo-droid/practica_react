@@ -1,14 +1,16 @@
 import { useState } from 'react';
 
-export const Counter = ({value = 5}) => {
+export const Counter = ({value = 5, min = Number.NEGATIVE_INFINITY, max = Number.POSITIVE_INFINITY, inc = 1}) => {
     const [counter, setCounter] = useState(value);
 
     const handleIncrement = () => {
-        setCounter(counter + 1);
+        const newCount = counter + inc;
+        setCounter(Math.min(newCount, max));
     };
 
     const handleDecrement = () => {
-        setCounter(counter - 1);
+        const newCount = counter - inc;
+        setCounter(Math.max(newCount, min));
     };
 
     const handleReset = () => {
